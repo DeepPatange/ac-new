@@ -42,7 +42,7 @@ export default function ContactBand() {
           </Fade>
         </div>
 
-        <Fade delay={0.15} className="lg:col-span-5 lg:border-l lg:border-[#fff]/30 lg:pl-10">
+        <Fade delay={0.15} className="lg:col-span-5 lg:pl-10">
           <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             <div>
               <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#fff]/70">Call</dt>

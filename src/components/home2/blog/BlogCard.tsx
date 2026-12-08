@@ -80,7 +80,7 @@ export default function BlogCard({ post, index }: { post: Post; index?: number }
         <p className="mb-6 mt-3 line-clamp-3 text-[14px] leading-relaxed text-[#5A5A5A] transition-colors group-hover:text-[#fff]/70">
           {post.description}
         </p>
-        <span className="mt-auto inline-flex items-center gap-1.5 border-t border-[#D8DAD9] pt-4 text-[12px] font-medium text-accord-red transition-colors group-hover:border-[#fff]/20 group-hover:text-[#fff]">
+        <span className="mt-auto inline-flex items-center gap-1.5 text-[12px] font-medium text-accord-red transition-colors group-hover:text-[#fff]">
           Read article
           <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
         </span>

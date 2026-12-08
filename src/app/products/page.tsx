@@ -9,7 +9,7 @@ import { FOUNDING_YEAR, cta, products, productsIntro, stats } from "@/lib/site";
 
 export const metadata = v2Meta(
   "Products",
-  "Eight petrochemical families supplied producer-direct by Accord Chemical Corporation, with a COA on every lot."
+  "Petrochemical product portfolio sourced direct from manufacturers by Accord Chemical Corporation, with a COA on every lot."
 );
 
 export default function ProductsTwo() {
@@ -23,7 +23,7 @@ export default function ProductsTwo() {
         crumb="Products"
         lead={
           <>
-            Producer-direct sourcing.
+            Global sourcing.
             <br />
             <span className="text-accord-red">COA</span> on every lot.
           </>

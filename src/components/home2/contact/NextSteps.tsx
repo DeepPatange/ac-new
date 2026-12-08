@@ -7,19 +7,17 @@ import { WRAP } from "../shared";
    as four columns split by dashed rules with light red numerals. */
 export default function NextSteps() {
   return (
-    <section aria-label="What happens next" className={`${WRAP} border-t border-[#E0E2E1] py-12 lg:py-20`}>
+    <section aria-label="What happens next" className={`${WRAP} py-12 lg:py-20`}>
       <SplitHeading
         red
         note="After you hit send, every enquiry follows the same four steps a consignment does."
         title={[[{ text: "What" }, { text: "happens", tone: "light" }], [{ text: "next", tone: "red" }]]}
       />
-      <ol className="mt-12 grid gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:mt-16 lg:grid-cols-4 lg:gap-0">
+      <ol className="mt-12 grid gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-0">
         {steps.map((s, i) => (
           <li
             key={s.step}
-            className={`border-t border-[#3C3C3C] pt-6 lg:border-t-0 lg:px-6 lg:pt-0 ${
-              i > 0 ? "lg:border-l lg:border-dashed lg:border-[#C4C6C5]" : "lg:pl-0"
-            }`}
+            className={i > 0 ? "lg:px-6" : "lg:pr-6"}
           >
             <Fade delay={i * 0.08}>
               <span className="block font-sans text-[clamp(3rem,5vw,4.5rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red">

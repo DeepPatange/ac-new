@@ -18,18 +18,18 @@ export default function FamilyIndex() {
         red
         note="Each family is quoted on indent or from duty-paid stock in India. Share the grade, volume and destination, and we will send a quotation within one business day."
         title={[
-          [{ text: "Eight" }, { text: "families,", tone: "light" }],
+          [{ text: "Product" }, { text: "families,", tone: "light" }],
           [{ text: "one desk.", tone: "red" }],
         ]}
       />
 
-      <ol className="mt-12 border-t border-[#E0E2E1] lg:mt-16">
+      <ol className="mt-12 space-y-2 lg:mt-16">
         {indexed.map((p, i) => (
           <li key={p.slug}>
             <Link
               href={enquire(p.slug)}
               aria-label={`${cta.enquire}: ${p.name}`}
-              className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-2 border-b border-[#E0E2E1] py-6 lg:py-8"
+              className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-2 bg-[#F6F6F6] px-5 py-6 transition-colors hover:bg-[#EFF1F0] sm:px-8 lg:py-8"
             >
               <span className="col-span-3 font-sans text-[clamp(2rem,4vw,3.5rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red sm:col-span-2">
                 {String(i + 1).padStart(2, "0")}
@@ -47,17 +47,13 @@ export default function FamilyIndex() {
                   strokeWidth={1.75}
                 />
               </span>
-              <span
-                aria-hidden
-                className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accord-red transition-transform duration-700 group-hover:scale-x-100"
-              />
             </Link>
           </li>
         ))}
       </ol>
 
       {/* Closing panel: Custom Sourcing */}
-      <Fade className="mt-3">
+      <Fade className="mt-2">
         <div className="grid gap-8 bg-accord-red p-8 text-[#fff] sm:p-10 lg:grid-cols-12 lg:items-end lg:p-12">
           <div className="lg:col-span-8">
             <span className="font-sans text-[clamp(2rem,4vw,3.5rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-[#fff]/80">

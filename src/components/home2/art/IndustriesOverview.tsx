@@ -17,7 +17,6 @@ export default function IndustriesOverview() {
       <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-5">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#888888]">
-            <span className="mr-2 inline-block h-2 w-2 bg-accord-red align-middle" />
             {industriesDetail.length} industries at a glance
           </p>
           <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#5A5A5A]">
@@ -46,7 +45,7 @@ export default function IndustriesOverview() {
                 <span className="relative block aspect-[16/10] overflow-hidden">
                   {sc && (
                     <Image
-                      src={`/v2/scenes/${sc.scene}.jpg`}
+                      src={`/v2/scenes/${sc.scene}.webp`}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw"

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Fade, Grow, Square } from "../primitives";
+import { Fade, Grow } from "../primitives";
 import { PHOTOS, WRAP, photo } from "../shared";
 import { DISPLAY, Label, TitleLines } from "../blocks";
 import { INTRO, STORAGE_PORTS } from "./data";
@@ -30,10 +30,7 @@ export default function Intro() {
         </div>
 
         <div className="flex flex-col justify-center lg:col-span-7">
-          <Fade>
-            <Square red />
-          </Fade>
-          <h2 id="svc-intro-heading" className={`${DISPLAY} mt-5 text-[clamp(2.2rem,4.6vw,4.25rem)]`}>
+          <h2 id="svc-intro-heading" className={`${DISPLAY} text-[clamp(2.2rem,4.6vw,4.25rem)]`}>
             <TitleLines
               lines={[
                 [{ text: "Port." }, { text: "Bulk.", tone: "light" }],
@@ -51,13 +48,11 @@ export default function Intro() {
 
           <Fade delay={0.25} className="mt-10">
             <Label>Storage & discharge ports</Label>
-            <ol className="mt-4 grid grid-cols-2 border-t border-[#E0E2E1]">
+            <ol className="mt-4 grid grid-cols-2 gap-2">
               {STORAGE_PORTS.map((port, i) => (
                 <li
                   key={port}
-                  className={`flex items-baseline gap-3 border-b border-[#E0E2E1] py-3.5 ${
-                    i % 2 === 1 ? "border-l pl-4 sm:pl-6" : "pr-4"
-                  }`}
+                  className="flex items-baseline gap-3 bg-[#F6F6F6] px-4 py-3.5"
                 >
                   <span className="text-[12px] font-medium tabular-nums text-accord-red">
                     {String(i + 1).padStart(2, "0")}

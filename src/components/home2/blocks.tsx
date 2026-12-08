@@ -5,7 +5,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Fade, Grow, MaskLine, Square } from "./primitives";
+import { Fade, Grow, MaskLine } from "./primitives";
 import { R, WRAP, photo } from "./shared";
 
 /* -------------------------------------------------------------------------- */
@@ -99,14 +99,13 @@ export function PageHeader({
           {(lead || note) && (
             <div className="grid max-w-xl grid-cols-2 gap-6">
               <Fade>
-                <Square />
                 {lead && (
-                  <div className="mt-4 text-[15px] font-medium leading-snug text-[#3C3C3C]">{lead}</div>
+                  <div className="text-[15px] font-medium leading-snug text-[#3C3C3C]">{lead}</div>
                 )}
               </Fade>
               {note && (
                 <Fade delay={0.1}>
-                  <div className="pt-6 text-[12px] leading-relaxed text-[#888888]">{note}</div>
+                  <div className="text-[12px] leading-relaxed text-[#888888]">{note}</div>
                 </Fade>
               )}
             </div>
@@ -202,14 +201,13 @@ export function SplitHeading({
   title,
   note,
   link,
-  red = false,
   as: Tag = "h2",
   align = "right",
 }: {
   title: Lines;
   note?: ReactNode;
   link?: { href: string; label: string };
-  /** Red square marker instead of black. */
+  /** No longer drawn (the square marker was removed); kept so callers compile. */
   red?: boolean;
   as?: "h2" | "h3";
   align?: "right" | "left";
@@ -217,9 +215,8 @@ export function SplitHeading({
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
       <Fade className={`lg:col-span-4 ${align === "left" ? "lg:order-2 lg:col-start-9" : ""}`}>
-        <Square red={red} />
         {note && (
-          <div className="mt-5 max-w-[320px] text-[14px] font-medium leading-snug text-[#3C3C3C]">{note}</div>
+          <div className="max-w-[320px] text-[14px] font-medium leading-snug text-[#3C3C3C]">{note}</div>
         )}
         {link && (
           <Link

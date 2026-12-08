@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { appMeta } from "@/lib/site";
 import { DISPLAY, Label, SplitHeading, TitleLines } from "../blocks";
-import { Fade, Grow, MaskLine, Square } from "../primitives";
+import { Fade, Grow, MaskLine } from "../primitives";
 import { R, WRAP } from "../shared";
 import { PhoneFrame, StoreButtons } from "./parts";
 
@@ -59,9 +59,9 @@ export function AppHero() {
             <Fade delay={0.3}>
               <p className="mt-8 max-w-xl text-[15px] leading-relaxed text-[#5A5A5A] sm:text-[17px]">{appMeta.tagline}</p>
 
-              <dl className="mt-8 grid max-w-lg grid-cols-3 border-t border-[#E0E2E1]">
+              <dl className="mt-8 grid max-w-lg grid-cols-3 gap-6">
                 {stats.map((s, i) => (
-                  <div key={s.label} className={`pt-4 ${i > 0 ? "border-l border-[#E0E2E1] pl-4" : ""}`}>
+                  <div key={s.label}>
                     <dt className="sr-only">{s.label}</dt>
                     <dd>
                       <span className="block font-sans text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-none tracking-[-0.04em] text-[#3C3C3C]">
@@ -106,17 +106,17 @@ export function AppHero() {
 
 export function AppFeatures() {
   return (
-    <section aria-label="What the app does" className={`${WRAP} border-t border-[#E0E2E1] py-12 lg:py-20`}>
+    <section aria-label="What the app does" className={`${WRAP} py-12 lg:py-20`}>
       <SplitHeading
         red
         title={[[{ text: "One app" }], [{ text: "for the", tone: "light" }], [{ text: "whole trade.", tone: "red" }]]}
         note="Built for chemical-industry professionals: customers, brokers, suppliers and sales teams."
       />
-      <ol className="mt-12 border-t border-[#E0E2E1] lg:mt-16">
+      <ol className="mt-12 space-y-2 lg:mt-16">
         {appMeta.features.map((f, i) => (
           <li key={f.title}>
             <Fade delay={(i % 3) * 0.04}>
-              <div className="group relative grid grid-cols-12 items-start gap-x-4 gap-y-3 border-b border-[#E0E2E1] py-7 lg:items-center lg:py-8">
+              <div className="group relative grid grid-cols-12 items-start gap-x-4 gap-y-3 bg-[#F6F6F6] px-5 py-7 transition-colors hover:bg-[#EFF1F0] sm:px-8 lg:items-center lg:py-8">
                 <span className="col-span-3 font-sans text-[clamp(2.25rem,4.5vw,4rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red sm:col-span-2">
                   {pad(i + 1)}
                 </span>
@@ -126,10 +126,6 @@ export function AppFeatures() {
                 <p className="col-span-9 col-start-4 text-[13px] leading-relaxed text-[#5A5A5A] sm:col-span-5 sm:col-start-auto sm:pl-4">
                   {f.desc}
                 </p>
-                <span
-                  aria-hidden
-                  className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accord-red transition-transform duration-700 group-hover:scale-x-100"
-                />
               </div>
             </Fade>
           </li>
@@ -157,7 +153,7 @@ export function AppScreens() {
                   <div className="mx-auto max-w-[17rem]">
                     <PhoneFrame src={s.src} sizes="(min-width: 1024px) 272px, 45vw" />
                   </div>
-                  <figcaption className="mt-5 flex gap-3 border-t border-[#D8DAD9] pt-3">
+                  <figcaption className="mt-5 flex gap-3">
                     <span className="text-[12px] font-medium tabular-nums text-accord-red">{pad(i + 1)}</span>
                     <span className="text-[13px] leading-snug text-[#3C3C3C]">{s.label}</span>
                   </figcaption>
@@ -178,8 +174,7 @@ export function AppRoles() {
     <section aria-labelledby="roles-heading" className="bg-[#EFF1F0] text-[#3C3C3C]">
       <div className={`${WRAP} grid gap-14 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24`}>
         <div className="lg:col-span-7">
-          <Square red />
-          <Label className="mt-5 text-[#888888]">Personalised for your role</Label>
+          <Label className="text-[#888888]">Personalised for your role</Label>
           <h2
             id="roles-heading"
             className="mt-5 font-sans text-[clamp(2.4rem,5.4vw,5rem)] font-medium uppercase leading-[0.9] tracking-[-0.045em]"
@@ -192,9 +187,9 @@ export function AppRoles() {
               <span className="text-accord-red">role.</span>
             </MaskLine>
           </h2>
-          <ol className="mt-10 border-t border-[#D8DAD9]">
+          <ol className="mt-10 space-y-1">
             {appMeta.roles.map((r, i) => (
-              <li key={r} className="flex items-baseline gap-5 border-b border-[#D8DAD9] py-4">
+              <li key={r} className="flex items-baseline gap-5 py-3">
                 <span className="w-8 text-[13px] font-light tabular-nums text-accord-red">{pad(i + 1)}</span>
                 <span className="font-sans text-[clamp(1.4rem,2.4vw,2rem)] font-light tracking-[-0.03em]">{r}</span>
               </li>
@@ -202,7 +197,7 @@ export function AppRoles() {
           </ol>
         </div>
 
-        <Fade delay={0.15} className="flex flex-col justify-end lg:col-span-5 lg:border-l lg:border-[#D8DAD9] lg:pl-10">
+        <Fade delay={0.15} className="flex flex-col justify-end lg:col-span-5 lg:pl-10">
           <span className="relative h-20 w-20 overflow-hidden rounded-3xl ring-1 ring-[#D8DAD9]">
             <Image src="/app/icon.png" alt={`${appMeta.name} app icon`} fill sizes="80px" className="object-cover" />
           </span>

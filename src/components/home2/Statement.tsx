@@ -21,7 +21,7 @@ function RedField() {
         </h2>
         <Fade delay={0.6}>
           <p className="mt-6 max-w-xl text-[clamp(0.95rem,1.25vw,1.1rem)] uppercase leading-snug tracking-[0.01em] text-[#fff]/95">
-            Producer-direct relationships, transparent indent pricing and
+            Direct manufacturer relationships, transparent indent pricing and
             in-house clearing, storage, insurance and logistics. One point of
             contact for the entire consignment.
           </p>

@@ -166,12 +166,12 @@ export default function BlogTwoPostPage({ params }: { params: { slug: string } }
           <aside className="hidden lg:col-span-3 lg:block">
             <div className="sticky top-28">
               <Label>On this page</Label>
-              <ol className="mt-4 border-t border-[#E0E2E1]">
+              <ol className="mt-4">
                 {tocItems.map((t) => (
-                  <li key={t.id} className="border-b border-[#E0E2E1]">
+                  <li key={t.id}>
                     <a
                       href={`#${t.id}`}
-                      className="group grid grid-cols-[2rem_1fr] gap-2 py-3 text-[13px] leading-snug text-[#5A5A5A] transition-colors hover:text-[#3C3C3C]"
+                      className="group grid grid-cols-[2rem_1fr] gap-2 py-2 text-[13px] leading-snug text-[#5A5A5A] transition-colors hover:text-[#3C3C3C]"
                     >
                       <span className="font-light tabular-nums text-accord-red">{t.n}</span>
                       <span className="transition-transform duration-300 group-hover:translate-x-1">{t.label}</span>
@@ -220,7 +220,6 @@ export default function BlogTwoPostPage({ params }: { params: { slug: string } }
                 id="quick-answer"
                 className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#888888]"
               >
-                <span aria-hidden className="h-2.5 w-2.5 bg-accord-red" />
                 Quick answer
               </h2>
               <p className="mt-4 text-[18px] leading-[1.7] text-[#3C3C3C]">{post.answer}</p>
@@ -230,11 +229,11 @@ export default function BlogTwoPostPage({ params }: { params: { slug: string } }
               <h2 id="takeaways" className="font-sans text-[20px] font-semibold tracking-[-0.015em] text-[#3C3C3C]">
                 Key takeaways
               </h2>
-              <ol className="mt-5 border-t border-[#E0E2E1]">
+              <ol className="mt-5">
                 {post.takeaways.map((t, i) => (
                   <li
                     key={i}
-                    className="grid grid-cols-[2.75rem_1fr] gap-2 border-b border-[#E0E2E1] py-4 text-[16px] leading-relaxed text-[#3C3C3C]"
+                    className="grid grid-cols-[2.75rem_1fr] gap-2 py-3 text-[16px] leading-relaxed text-[#3C3C3C]"
                   >
                     <span className="font-sans text-[22px] font-extralight leading-[1.15] tabular-nums text-accord-red">
                       {two(i + 1)}
@@ -252,7 +251,7 @@ export default function BlogTwoPostPage({ params }: { params: { slug: string } }
             </div>
 
             {/* FAQ */}
-            <section aria-labelledby="faq" className="mt-16 border-t border-[#3C3C3C] pt-10">
+            <section aria-labelledby="faq" className="mt-16">
               <h2
                 id="faq"
                 className="scroll-mt-28 font-sans text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[#3C3C3C]"
@@ -298,7 +297,7 @@ export default function BlogTwoPostPage({ params }: { params: { slug: string } }
 
       {/* Related */}
       {related.length > 0 && (
-        <section aria-label="Keep reading" className={`${WRAP} border-t border-[#E0E2E1] py-12 lg:py-20`}>
+        <section aria-label="Keep reading" className={`${WRAP} py-12 lg:py-20`}>
           <SplitHeading
             note="More guides from the trading desk."
             link={{ href: R.blog, label: "All articles" }}

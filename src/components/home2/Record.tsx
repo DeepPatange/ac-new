@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { growth, growthCopy } from "@/lib/site";
 import { easeOut } from "@/lib/motion";
-import { Fade, MaskLine, Square } from "./primitives";
+import { Fade, MaskLine } from "./primitives";
 import { WRAP } from "./shared";
 
 /* The record — 17 years of volume as thin black bars, the latest in red.
@@ -17,12 +17,11 @@ export default function Record() {
   const last = growth[growth.length - 1];
 
   return (
-    <section aria-labelledby="record-heading" className={`${WRAP} border-t border-[#E0E2E1] py-14 lg:py-20`}>
+    <section aria-labelledby="record-heading" className={`${WRAP} py-14 lg:py-20`}>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <Fade>
-            <Square red />
-            <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">
               {growthCopy.eyebrow}
             </p>
           </Fade>

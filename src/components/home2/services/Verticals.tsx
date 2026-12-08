@@ -28,13 +28,11 @@ export default function Verticals() {
           </Fade>
         </div>
 
-        <ol className="mt-12 grid border-t border-[#D8DAD9] sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-2 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {verticals.map((v, i) => (
             <li
               key={v.id}
-              className={`border-b border-[#D8DAD9] py-8 sm:px-6 lg:border-b-0 lg:py-10 ${
-                i % 2 === 1 ? "sm:border-l" : "sm:pl-0"
-              } ${i > 0 ? "lg:border-l lg:pl-6" : "lg:pl-0"}`}
+              className="bg-[#fff] p-6 lg:p-8"
             >
               <Fade delay={i * 0.08}>
                 <span className="font-sans text-[clamp(3rem,5vw,4.5rem)] font-extralight leading-none tracking-[-0.05em] tabular-nums text-accord-red">

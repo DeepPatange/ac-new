@@ -4,7 +4,7 @@
    processed with tools/artwork/derive.py. All copy comes from site data;
    industry chips are the real family mapping in industriesDetail. */
 
-import { aboutCopy, industriesDetail, process, verticals } from "@/lib/site";
+import { industriesDetail, process } from "@/lib/site";
 import { SERVICES } from "../services/data";
 import { R } from "../shared";
 import ArtScroll, { type Chapter } from "./ArtScroll";
@@ -15,7 +15,6 @@ function Heading({ kicker, lines }: { kicker: string; lines: [string, string, st
   return (
     <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
       <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#888888] lg:col-span-4">
-        <span className="mr-2 inline-block h-2 w-2 bg-accord-red align-middle" />
         {kicker}
       </p>
       <h2 className="font-sans text-[clamp(2.2rem,5.4vw,5rem)] font-medium uppercase leading-[0.92] tracking-[-0.045em] text-[#3C3C3C] lg:col-span-8 lg:text-right">
@@ -36,10 +35,10 @@ function Heading({ kicker, lines }: { kicker: string; lines: [string, string, st
 const HOME: Chapter[] = [
   {
     scene: "producer",
-    kicker: "Producer",
-    title: "Sourced producer-direct.",
-    body: aboutCopy.pillars[0].desc,
-    chips: ["Producer pricing", "Transparent terms", "No intermediate inventory"],
+    kicker: "Sourcing",
+    title: "Sourced from manufacturers worldwide.",
+    body: "Petrochemicals sourced from the majority of leading manufacturers across the globe, at competitive pricing and on transparent terms.",
+    chips: ["Global manufacturers", "Competitive pricing", "Transparent terms"],
     alt: "Pencil drawing of a refinery with the distillation column rendered in colour",
   },
   {
@@ -52,16 +51,16 @@ const HOME: Chapter[] = [
   },
   {
     scene: "storage",
-    kicker: "Port storage",
+    kicker: "Storage",
     title: "Held in India, ready for you.",
-    body: verticals[0].blurb,
+    body: "Dedicated and commingled bulk storage tanks at multiple ports hold imported cargo, duty-paid or bonded, ready to move when you need it.",
     chips: ["Duty-paid stock", "Buy in INR", "Bonded storage"],
     alt: "Pencil drawing of a port tank terminal with storage tanks in colour",
   },
   {
     scene: "delivery",
-    kicker: "Plant gate",
-    title: "Delivered to your gate.",
+    kicker: "Delivery",
+    title: "Delivered to your plant gate.",
     body: process[3].desc,
     chips: ["Customs clearance", "Marine insurance", "Inland logistics"],
     cta: { href: R.contact, label: "Request a quote" },
@@ -74,8 +73,8 @@ export function HomeJourney() {
     <ArtScroll
       ariaLabel="The journey of a consignment"
       chapters={HOME}
-      vhPerChapter={110}
-      heading={<Heading kicker="From producer to plant gate" lines={["The journey", "of a", "consignment"]} />}
+      vhPerChapter={80}
+      heading={<Heading kicker="From source to plant gate" lines={["The journey", "of a", "consignment"]} />}
     />
   );
 }
@@ -105,7 +104,7 @@ export function ServicesJourney() {
     <ArtScroll
       ariaLabel="Comprehensive services"
       chapters={SERVICES_CH}
-      vhPerChapter={100}
+      vhPerChapter={80}
       heading={<Heading kicker="One accountable chain" lines={["From vessel", "to", "your gate"]} />}
     />
   );
@@ -126,6 +125,6 @@ const INDUSTRY_CH: Chapter[] = industriesDetail.map((d) => ({
 
 export function IndustriesStory() {
   return (
-    <ArtScroll id={INDUSTRY_STORY_ID} ariaLabel="Industries we serve" chapters={INDUSTRY_CH} vhPerChapter={70} />
+    <ArtScroll id={INDUSTRY_STORY_ID} ariaLabel="Industries we serve" chapters={INDUSTRY_CH} vhPerChapter={65} />
   );
 }

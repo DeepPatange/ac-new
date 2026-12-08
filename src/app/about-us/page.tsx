@@ -28,9 +28,8 @@ export default function AboutUsTwo() {
         crumb="About us"
         lead={
           <>
-            Imports. Exports.
-            <br />
-            <span className="text-accord-red">Indenting.</span>
+            <span className="text-accord-red">Trading</span>, importing, indenting, distribution
+            and exports of petrochemical products.
           </>
         }
         note={
@@ -50,7 +49,7 @@ export default function AboutUsTwo() {
             { text: "delivery.", tone: "red" },
           ],
         ]}
-        intro="Among India's leading petrochemical distribution houses, importing, exporting and indenting a diverse portfolio of petrochemicals and delivering them from producer to customer."
+        intro="Among India's leading petrochemical distribution houses, importing, exporting and indenting a diverse portfolio of petrochemicals and delivering them from source to customer."
         image={{ id: PHOTOS.portAerial, alt: "Aerial view of a container port terminal with gantry cranes" }}
         figure={{ value: "Since 2009", label: "Mumbai · India" }}
       >

@@ -11,7 +11,7 @@ import {
   statsNote,
 } from "@/lib/site";
 import { Label } from "../blocks";
-import { Fade, Grow, MaskLine, Square } from "../primitives";
+import { Fade, Grow, MaskLine } from "../primitives";
 import { WRAP } from "../shared";
 
 /* Same facts as the live page. */
@@ -56,14 +56,13 @@ const H2 = "font-sans font-medium uppercase leading-[0.92] tracking-[-0.04em] te
 export function AtAGlance() {
   return (
     <section aria-label="At a glance" className={WRAP}>
-      {/* Every cell carries a top rule (rows read as a ledger on small
-          screens); on desktop the five sit in one row split by column rules. */}
-      <dl className="grid grid-cols-2 gap-x-6 border-b border-[#E0E2E1] sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-0">
+      {/* Five light-filled tiles: no rules, the fill does the separating. */}
+      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {AT_A_GLANCE.map((f, i) => (
           <Fade
             key={f.label}
             delay={i * 0.06}
-            className={`border-t border-[#E0E2E1] py-6 pr-4 ${i > 0 ? "lg:border-l lg:pl-6" : ""}`}
+            className="bg-[#F6F6F6] px-5 py-6"
           >
             <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#888888]">{f.label}</dt>
             <dd className="mt-2 text-[clamp(1.1rem,1.7vw,1.5rem)] font-medium leading-tight tracking-[-0.02em] text-[#3C3C3C]">
@@ -111,8 +110,7 @@ export function Story() {
 
         <div className="lg:col-span-5 lg:col-start-8">
           <Fade>
-            <Square red />
-            <Label className="mt-5">{aboutCopy.eyebrow}</Label>
+            <Label>{aboutCopy.eyebrow}</Label>
           </Fade>
           <h2 id="about-story" className={`${H2} mt-4 text-[clamp(2rem,3.4vw,3.25rem)]`}>
             <MaskLine>A colossal network,</MaskLine>
@@ -142,8 +140,7 @@ export function Journey() {
       <div className={WRAP}>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Fade className="lg:col-span-4">
-            <Square />
-            <Label className="mt-5">The journey</Label>
+            <Label>The journey</Label>
           </Fade>
           <h2
             id="about-journey"
@@ -157,21 +154,13 @@ export function Journey() {
           </h2>
         </div>
 
-        <ol className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
-          <span aria-hidden className="absolute left-0 right-0 top-[6px] hidden h-px bg-[#D8DAD9] md:block" />
-          <Grow
-            axis="x"
-            origin="left"
-            duration={1.6}
-            className="absolute left-0 right-0 top-[6px] hidden h-px md:block"
-          />
+        <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
           {MILESTONES.map((m, i) => {
             const fy = m.year.startsWith("FY ");
             return (
               <li key={m.year} className="relative">
                 <Fade delay={0.2 + i * 0.15}>
-                  <span aria-hidden className="relative block h-3.5 w-3.5 bg-accord-red" />
-                  <p className="mt-6 flex items-start gap-2 font-sans text-[clamp(2.8rem,5vw,4.75rem)] font-extralight leading-[0.85] tracking-[-0.05em] tabular-nums text-accord-red">
+                  <p className="flex items-start gap-2 font-sans text-[clamp(2.8rem,5vw,4.75rem)] font-extralight leading-[0.85] tracking-[-0.05em] tabular-nums text-accord-red">
                     {fy && (
                       <span className="mt-1 text-[12px] font-medium tracking-[0.12em] text-[#3C3C3C]">FY</span>
                     )}
@@ -226,7 +215,7 @@ export function AboutFigures() {
             </Fade>
           ))}
         </dl>
-        <p className="mt-12 border-t border-[#D8DAD9] pt-5 text-[11px] leading-relaxed text-[#888888]">{statsNote}</p>
+        <p className="mt-12 text-[11px] leading-relaxed text-[#888888]">{statsNote}</p>
       </div>
     </section>
   );
@@ -287,8 +276,7 @@ export function Capabilities() {
       <div className={WRAP}>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Fade className="lg:col-span-4">
-            <Square />
-            <Label className="mt-5">Why Accord</Label>
+            <Label>Why Accord</Label>
           </Fade>
           <h2
             id="about-why"
@@ -304,11 +292,11 @@ export function Capabilities() {
           </h2>
         </div>
 
-        <ol className="mt-12 border-t border-[#D8DAD9] lg:mt-16">
+        <ol className="mt-12 space-y-2 lg:mt-16">
           {aboutCopy.pillars.map((p, i) => (
             <li
               key={p.title}
-              className="grid grid-cols-12 items-center gap-x-4 gap-y-3 border-b border-[#D8DAD9] py-7 lg:py-9"
+              className="grid grid-cols-12 items-center gap-x-4 gap-y-3 bg-[#fff] px-5 py-7 sm:px-8 lg:py-9"
             >
               <span className="col-span-3 font-sans text-[clamp(2.25rem,4.5vw,4rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red sm:col-span-2">
                 {String(i + 1).padStart(2, "0")}
@@ -349,8 +337,7 @@ export function VisionMission() {
               }`}
               style={it.red ? { clipPath: CUT } : undefined}
             >
-              <figcaption className="flex items-center gap-3">
-                <span aria-hidden className={`h-2.5 w-2.5 ${it.red ? "bg-[#fff]" : "bg-accord-red"}`} />
+              <figcaption>
                 <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#fff]/80">{it.label}</span>
               </figcaption>
               <blockquote className="font-sans text-[clamp(1.3rem,2vw,1.85rem)] font-light leading-snug tracking-[-0.015em]">
@@ -393,8 +380,7 @@ export function Locations() {
 
         <div className="lg:col-span-6 lg:col-start-7">
           <Fade>
-            <Square red />
-            <Label className="mt-5">Where we operate</Label>
+            <Label>Where we operate</Label>
           </Fade>
           <h2 id="about-where" className={`${H2} mt-4 text-[clamp(2rem,3.4vw,3.25rem)]`}>
             <MaskLine>Three offices.</MaskLine>
@@ -403,14 +389,11 @@ export function Locations() {
               <span className="text-accord-red">desk.</span>
             </MaskLine>
           </h2>
-          <ul className="mt-8 border-t border-[#E0E2E1]">
+          <ul className="mt-8 space-y-2">
             {LOCATIONS.map((l, i) => (
-              <li key={l.city} className="flex items-baseline justify-between gap-6 border-b border-[#E0E2E1] py-4">
-                <span className="flex items-center gap-3">
-                  <span aria-hidden className={`h-2 w-2 ${i === 0 ? "bg-accord-red" : "bg-[#3C3C3C]"}`} />
-                  <span className="font-sans text-[clamp(1.4rem,2.4vw,2.1rem)] font-medium uppercase leading-none tracking-[-0.03em] text-[#3C3C3C]">
-                    {l.city}
-                  </span>
+              <li key={l.city} className="flex items-baseline justify-between gap-6 bg-[#F6F6F6] px-5 py-4">
+                <span className="font-sans text-[clamp(1.4rem,2.4vw,2.1rem)] font-medium uppercase leading-none tracking-[-0.03em] text-[#3C3C3C]">
+                  {l.city}
                 </span>
                 <span className="text-right">
                   <span className={`block text-[13px] font-medium ${i === 0 ? "text-accord-red" : "text-[#3C3C3C]"}`}>

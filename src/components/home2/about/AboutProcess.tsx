@@ -6,7 +6,7 @@
 
 import { FLOW } from "@/components/sections/About";
 import { processCopy } from "@/lib/site";
-import { Fade, Grow, MaskLine, Square } from "../primitives";
+import { Fade, Grow, MaskLine } from "../primitives";
 import { WRAP } from "../shared";
 
 export default function AboutProcess() {
@@ -14,12 +14,11 @@ export default function AboutProcess() {
     <section aria-labelledby="about-process" className={`${WRAP} py-12 lg:py-20`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <Fade className="lg:col-span-4">
-          <Square red />
-          <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#888888]">
+          <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#888888]">
             {processCopy.eyebrow}
           </p>
           <p className="mt-3 max-w-[300px] text-[14px] font-medium leading-snug text-[#3C3C3C]">
-            Four stages, one accountable desk, from the producer to your facility.
+            Four stages, one accountable desk, from source to your facility.
           </p>
         </Fade>
         <h2

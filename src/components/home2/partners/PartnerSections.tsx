@@ -1,22 +1,22 @@
 import Image from "next/image";
-import { Building2, Quote, UserRound } from "lucide-react";
-import { PARTNER_PLACEHOLDERS, TESTIMONIAL_PLACEHOLDERS, partners, testimonials } from "@/lib/site";
+import { Building2 } from "lucide-react";
+import { PARTNER_PLACEHOLDERS, partners } from "@/lib/site";
 import { SplitHeading } from "../blocks";
 import { Fade } from "../primitives";
 import { R, WRAP } from "../shared";
 
-/* Partners + client testimonials, data-driven from site.ts. While the client
-   has not supplied logos / approved quotes, both render neutral, clearly
-   labelled placeholder slots. Nothing is invented. */
+/* Partner logo wall, data-driven from site.ts. Until the client supplies
+   logos it renders neutral, clearly labelled placeholder slots. Nothing is
+   invented. (Client testimonials were removed from the page on request.) */
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function PartnerGrid() {
   const hasLogos = partners.length > 0;
   return (
-    <section aria-label="Our partners" className={`${WRAP} border-t border-[#E0E2E1] py-12 lg:py-20`}>
+    <section aria-label="Our partners" className={`${WRAP} py-12 lg:py-20`}>
       <SplitHeading
-        title={[[{ text: "Producers" }], [{ text: "and", tone: "light" }, { text: "principals", tone: "red" }]]}
+        title={[[{ text: "Manufacturers" }], [{ text: "and", tone: "light" }, { text: "principals", tone: "red" }]]}
         note="The manufacturers we source from, and the logistics and service partners who help move every consignment."
         link={{ href: R.contact, label: "Partner with Accord" }}
       />
@@ -66,7 +66,7 @@ export function PartnerGrid() {
           : Array.from({ length: PARTNER_PLACEHOLDERS }).map((_, i) => (
               <li key={i} aria-hidden>
                 <Fade delay={(i % 4) * 0.05}>
-                  <div className="relative flex aspect-[2/1] flex-col items-center justify-center gap-2 border border-dashed border-[#D8DAD9] bg-[#F6F6F6] p-5 text-[#888888] lg:aspect-[5/2]">
+                  <div className="relative flex aspect-[2/1] flex-col items-center justify-center gap-2 bg-[#F6F6F6] p-5 text-[#888888] lg:aspect-[5/2]">
                     <span className="absolute left-4 top-3 text-[11px] font-medium tabular-nums text-[#888888]">
                       {pad(i + 1)}
                     </span>
@@ -82,72 +82,6 @@ export function PartnerGrid() {
           Partner logos will appear here once each partner has approved their use.
         </p>
       )}
-    </section>
-  );
-}
-
-export function TestimonialGrid() {
-  const hasQuotes = testimonials.length > 0;
-  return (
-    <section aria-label="Client testimonials" className="bg-[#EFF1F0] py-12 lg:py-20">
-      <div className={WRAP}>
-        <SplitHeading
-          red
-          title={[[{ text: "What our" }], [{ text: "clients", tone: "red" }, { text: "say", tone: "light" }]]}
-          note={
-            hasQuotes
-              ? "Feedback from the manufacturers and distributors we supply across India and international markets."
-              : "We are collecting feedback from our clients across India and international markets. Their testimonials will appear here."
-          }
-        />
-
-        <ul className="mt-12 grid gap-3 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {hasQuotes
-            ? testimonials.map((t, i) => (
-                <li key={`${t.name}-${t.company}`}>
-                  <Fade delay={(i % 3) * 0.06} className="h-full">
-                    <figure className="flex h-full flex-col bg-[#fff] p-7">
-                      <span className="text-[11px] font-medium text-[#888888]">{t.company}</span>
-                      <blockquote className="mt-4 flex-1 text-[18px] font-medium leading-snug tracking-[-0.01em] text-[#3C3C3C]">
-                        <Quote className="mb-3 h-5 w-5 text-accord-red" strokeWidth={1.75} aria-hidden />
-                        {t.quote}
-                      </blockquote>
-                      <figcaption className="mt-8 border-t border-[#E0E2E1] pt-4">
-                        <p className="text-[14px] font-medium text-[#3C3C3C]">{t.name}</p>
-                        <p className="mt-0.5 text-[12px] text-[#888888]">
-                          {t.designation}, {t.company}
-                        </p>
-                      </figcaption>
-                    </figure>
-                  </Fade>
-                </li>
-              ))
-            : Array.from({ length: TESTIMONIAL_PLACEHOLDERS }).map((_, i) => (
-                <li key={i} aria-hidden>
-                  <Fade delay={(i % 3) * 0.06} className="h-full">
-                    <div className="flex h-full flex-col border border-dashed border-[#D8DAD9] bg-[#fff] p-7">
-                      <span className="text-[11px] font-medium text-[#888888]">Company</span>
-                      <Quote className="mt-4 h-5 w-5 text-accord-red/40" strokeWidth={1.75} />
-                      <div className="mt-4 space-y-2.5">
-                        <span className="block h-2.5 w-full bg-[#E5E7E6]" />
-                        <span className="block h-2.5 w-11/12 bg-[#E5E7E6]" />
-                        <span className="block h-2.5 w-4/5 bg-[#E5E7E6]" />
-                      </div>
-                      <div className="mt-10 flex items-center gap-3 border-t border-[#E0E2E1] pt-4">
-                        <span className="flex h-10 w-10 items-center justify-center bg-[#EFF1F0] text-[#888888]">
-                          <UserRound className="h-5 w-5" strokeWidth={1.5} />
-                        </span>
-                        <div className="text-[12px] leading-relaxed text-[#888888]">
-                          <p className="font-medium">Client name</p>
-                          <p>Designation, Company</p>
-                        </div>
-                      </div>
-                    </div>
-                  </Fade>
-                </li>
-              ))}
-        </ul>
-      </div>
     </section>
   );
 }

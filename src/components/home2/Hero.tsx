@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { hero } from "@/lib/site";
-import { Fade, Grow, MaskLine, Square } from "./primitives";
+import { Fade, Grow, MaskLine } from "./primitives";
 import { WRAP, photo, R } from "./shared";
 
 /* Hero — editorial split. Left: tagline blocks + oversized grotesk headline.
@@ -16,11 +16,9 @@ export default function Hero() {
         <div className="flex flex-col lg:col-span-7 lg:min-h-[560px] lg:justify-between xl:min-h-[600px]">
           <div className="grid max-w-xl grid-cols-2 gap-6">
             <Fade>
-              <Square />
-              <p className="mt-4 text-[15px] font-medium leading-snug text-[#3C3C3C]">
-                Trading. Indenting.
-                <br />
-                <span className="text-accord-red">Imports</span> and exports.
+              <p className="text-[15px] font-medium leading-snug text-[#3C3C3C]">
+                <span className="text-accord-red">Trading</span>, importing, indenting, distribution
+                and exports of petrochemical products.
               </p>
               <Link
                 href={R.about}
@@ -30,10 +28,10 @@ export default function Hero() {
               </Link>
             </Fade>
             <Fade delay={0.1}>
-              <p className="pt-6 text-[12px] leading-relaxed text-[#888888]">
+              <p className="text-[12px] leading-relaxed text-[#888888]">
                 Mumbai headquarters.
                 <br />
-                Producer-direct sourcing.
+                Global sourcing.
                 <br />
                 60+ countries served.
               </p>

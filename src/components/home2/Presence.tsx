@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { presenceCopy } from "@/lib/site";
 import { HQ, REGIONS, countries, type Region } from "@/lib/countries";
 import mapPoints from "@/lib/map-points.json";
-import { Fade, MaskLine, Square } from "./primitives";
+import { Fade, MaskLine } from "./primitives";
 import { WRAP } from "./shared";
 
 type Filter = "All" | Region;
@@ -53,8 +53,7 @@ export default function Presence() {
         {/* Left: heading + region filter ledger */}
         <div className="lg:col-span-4">
           <Fade>
-            <Square />
-            <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">{presenceCopy.eyebrow}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">{presenceCopy.eyebrow}</p>
           </Fade>
           <h2 className="mt-4 font-sans text-[clamp(2.2rem,4vw,3.5rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#3C3C3C]">
             <MaskLine>60+ countries.</MaskLine>
@@ -66,7 +65,7 @@ export default function Presence() {
             <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#5A5A5A]">{presenceCopy.intro}</p>
           </Fade>
 
-          <div role="group" aria-label="Filter by region" className="mt-7 border-t border-[#D8DAD9]">
+          <div role="group" aria-label="Filter by region" className="mt-7 space-y-1">
             {[{ region: "All" as Filter, list: countries }, ...byRegion].map((r) => {
               const on = filter === r.region;
               return (
@@ -75,8 +74,8 @@ export default function Presence() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setFilter(on && r.region !== "All" ? "All" : r.region)}
-                  className={`flex w-full items-baseline justify-between border-b border-[#D8DAD9] px-3 py-2.5 text-left transition-colors ${
-                    on ? "bg-accord-red text-[#fff]" : "text-[#3C3C3C] hover:bg-[#fff]"
+                  className={`flex w-full items-baseline justify-between px-3 py-2.5 text-left transition-colors ${
+                    on ? "bg-accord-red text-[#fff]" : "bg-[#fff]/60 text-[#3C3C3C] hover:bg-[#fff]"
                   }`}
                 >
                   <span className="text-[14px] font-medium">{r.region === "All" ? "All regions" : r.region}</span>
@@ -184,7 +183,7 @@ export default function Presence() {
           </div>
 
           {/* Country list (linked to the markers) */}
-          <div className="mt-6 border-t border-[#D8DAD9] pt-4">
+          <div className="mt-6">
             <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#888888]">
               {filter === "All" ? "All countries" : filter} · {shown.length}
             </p>

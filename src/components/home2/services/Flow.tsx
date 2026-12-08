@@ -93,7 +93,7 @@ function Diagram() {
             strokeWidth={1.25}
             {...draw(0.05 * i)}
           />
-          <rect x={146} y={y - 4} width={8} height={8} fill={RED} />
+          <circle cx={150} cy={y} r={3.5} fill={RED} />
           <text
             x={134}
             y={y}
@@ -134,7 +134,7 @@ function Diagram() {
             strokeWidth={1.25}
             {...draw(0.6 + 0.06 * i)}
           />
-          <rect x={1006} y={y - 4} width={8} height={8} fill={RED} />
+          <circle cx={1010} cy={y} r={3.5} fill={RED} />
           <text
             x={1026}
             y={y}
@@ -157,7 +157,7 @@ function Stacked() {
       <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accord-red">{title}</p>
       <ol className="mt-3 grid grid-cols-2 gap-x-4">
         {items.map((it, i) => (
-          <li key={it} className="flex items-baseline gap-2 border-b border-[#D8DAD9] py-2 text-[14px] font-medium text-[#3C3C3C]">
+          <li key={it} className="flex items-baseline gap-2 py-1.5 text-[14px] font-medium text-[#3C3C3C]">
             <span className="text-[11px] tabular-nums text-accord-red">{String(i + 1).padStart(2, "0")}</span>
             {it}
           </li>

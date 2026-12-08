@@ -36,8 +36,8 @@ export default function ContactUsTwoPage() {
         title={[[{ text: "Contact" }], [{ text: "the", tone: "light" }, { text: "desk", tone: "red" }]]}
         intro={contactCopy.intro}
         image={{
-          id: PHOTOS.portAerial,
-          alt: "Aerial view of a container port terminal with gantry cranes",
+          id: PHOTOS.shipCranes,
+          alt: "Container ship berthed beneath gantry cranes at a port terminal",
         }}
         figure={{ value: "1 day", label: "Quotation turnaround" }}
       >
@@ -54,7 +54,7 @@ export default function ContactUsTwoPage() {
         </a>
       </PageHeader>
 
-      <section id="enquiry" aria-label="Our desk" className={`${WRAP} border-t border-[#E0E2E1] py-12 lg:py-20`}>
+      <section id="enquiry" aria-label="Our desk" className={`${WRAP} py-12 lg:py-20`}>
         <SplitHeading
           note="Share the product, grade, volume and destination. One team handles it from quote to delivery."
           title={[

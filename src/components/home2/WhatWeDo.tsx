@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { verticals, verticalsIntro } from "@/lib/site";
-import { Fade, MaskLine, Square } from "./primitives";
+import { Fade, MaskLine } from "./primitives";
 import { WRAP, R } from "./shared";
 
 /* What we do — numbered editorial index: red light numerals, uppercase
-   titles, quiet grey descriptions on the right, hairline rules. */
+   titles, quiet grey descriptions on the right, light filled rows. */
 export default function WhatWeDo() {
   return (
     <section id="what-we-do" className={`${WRAP} py-12 lg:py-20`}>
@@ -13,9 +13,6 @@ export default function WhatWeDo() {
           <p className="max-w-[280px] text-[13px] leading-relaxed text-[#888888]">
             {verticalsIntro}
           </p>
-          <div className="mt-6">
-            <Square red />
-          </div>
         </Fade>
         <h2 className="font-sans text-[clamp(2.6rem,7vw,6.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.045em] text-[#3C3C3C] lg:col-span-8 lg:text-right">
           <MaskLine>
@@ -24,12 +21,12 @@ export default function WhatWeDo() {
         </h2>
       </div>
 
-      <ol className="mt-12 border-t border-[#E0E2E1] lg:mt-16">
+      <ol className="mt-12 space-y-2 lg:mt-16">
         {verticals.map((v, i) => (
           <li key={v.id}>
             <Link
               href={R.services}
-              className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-3 border-b border-[#E0E2E1] py-7 lg:py-9"
+              className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-3 bg-[#F6F6F6] px-5 py-7 transition-colors hover:bg-[#EFF1F0] sm:px-8 lg:py-9"
             >
               <span className="col-span-3 font-sans text-[clamp(2.25rem,4.5vw,4rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red sm:col-span-2">
                 {String(i + 1).padStart(2, "0")}
@@ -40,10 +37,6 @@ export default function WhatWeDo() {
               <span className="col-span-9 col-start-4 text-[13px] leading-relaxed text-[#6D6D6D] sm:col-span-4 sm:col-start-auto sm:pl-4">
                 {v.blurb}
               </span>
-              <span
-                aria-hidden
-                className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accord-red transition-transform duration-700 group-hover:scale-x-100"
-              />
             </Link>
           </li>
         ))}

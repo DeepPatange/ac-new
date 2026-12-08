@@ -108,13 +108,3 @@ export function Grow({
     </motion.div>
   );
 }
-
-/** Small square marker used as the editorial "bullet" above intros. */
-export function Square({ red = false }: { red?: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`block h-2.5 w-2.5 ${red ? "bg-accord-red" : "bg-[#3C3C3C]"}`}
-    />
-  );
-}

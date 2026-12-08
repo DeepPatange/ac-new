@@ -178,12 +178,12 @@ export const aboutCopy = {
   heading: "One desk from indent to delivery.",
   body: [
     "Accord Chemical Corporation is among the top petrochemical distribution companies in India, engaged in the import, export and indenting of various petrochemicals. Headquartered in Mumbai with branch offices in Ahmedabad and Gandhidham, Gujarat, it has, since 2009, built a colossal distribution network across India and international markets, led by an ardent team of qualified professionals on a foundation of trust and transparency.",
-    "From 4,500 metric tons in its first year, Accord handled 198,000+ metric tons in FY 2025-26 and today serves 500+ active clients across 60+ countries. Clients choose Accord for consistent quality, cost-effectiveness, speed and competence: producer-direct relationships, transparent indent pricing, and in-house clearing, storage, insurance and logistics, so a single point of contact covers the entire consignment. In 2014, the group established Accord Chemcorp Pvt. Ltd., broadening its sourcing and product portfolio to serve industrial applications more comprehensively.",
+    "From 4,500 metric tons in its first year, Accord handled 198,000+ metric tons in FY 2025-26 and today serves 500+ active clients across 60+ countries. Clients choose Accord for consistent quality, cost-effectiveness, speed and competence: direct manufacturer relationships, transparent indent pricing, and in-house clearing, storage, insurance and logistics, so a single point of contact covers the entire consignment. In 2014, the group established Accord Chemcorp Pvt. Ltd., broadening its sourcing and product portfolio to serve industrial applications more comprehensively.",
   ],
   pillars: [
     {
-      title: "Producer-direct",
-      desc: "Direct relationships with producers worldwide, offering producer pricing, transparent terms and no intermediate inventory.",
+      title: "Manufacturer-direct",
+      desc: "Direct relationships with manufacturers worldwide, offering competitive pricing, transparent terms and no intermediate inventory.",
     },
     {
       title: "198,000+ MT a year",
@@ -268,35 +268,35 @@ export const TESTIMONIAL_PLACEHOLDERS = 3;
 
 /** 02 — What we do (Verticals). */
 export const verticalsIntro =
-  "Four ways petrochemicals move through Accord, from producer to plant gate.";
+  "Four ways petrochemicals move through Accord, from source to plant gate.";
 
 export const verticals = [
   {
     id: "import",
     title: "Import & Distribution",
     blurb:
-      "We import on our own account and hold duty-paid stock in India, so you buy in INR, in the quantity you need, when you need it.",
+      "We source various petrochemical products from the majority of manufacturers across the globe and distribute them on a pan-India basis.",
     icon: "Import",
   },
   {
     id: "indenting",
     title: "Indenting",
     blurb:
-      "Direct contracts between producer and buyer at producer pricing, with a transparent commission and no intermediate inventory.",
+      "We bridge the gap between buyers who want to import under their own name and producers / international suppliers, in bulk or in small quantities, even to the tune of 80 to 100 MT.",
     icon: "Handshake",
   },
   {
     id: "exports",
     title: "Exports",
     blurb:
-      "Indian-origin petrochemicals shipped to buyers on five continents, with documentation, inspection and freight handled end to end.",
+      "We export and re-export various petrochemical products in different packaging: dry box, liquid bulk and ISO tanks.",
     icon: "Globe",
   },
   {
     id: "services",
     title: "Comprehensive Services",
     blurb:
-      "Customs clearing, bonded storage, survey, marine insurance and inland logistics, with one team accountable for the whole consignment.",
+      "Accord plays an important role in providing end-to-end services to its customers, starting from import, vessel chartering, insurance and survey to storage, customs clearance and inland logistics.",
     icon: "Wrench",
   },
 ] as const;
@@ -325,7 +325,7 @@ export interface Credibility {
 
 /** 03 — Products. */
 export const productsIntro =
-  "Eight product families, sourced producer-direct and delivered on specification, with a COA on every lot.";
+  "A broad petrochemical product portfolio, sourced from leading manufacturers and delivered on specification, with a COA on every lot.";
 
 /**
  * Product-list PDF — CLIENT-INPUT slot. The "Download product list (PDF)"
@@ -373,7 +373,7 @@ export const products = [
   {
     name: "Custom Sourcing",
     slug: "custom-sourcing",
-    desc: "Don't see your molecule? We source niche and campaign-quantity chemicals through our producer network. Send us the specification.",
+    desc: "Don't see your molecule? We source niche and campaign-quantity chemicals through our global sourcing network. Send us the specification.",
   },
 ] as const;
 
@@ -460,7 +460,7 @@ export interface IndustryDetail {
 
 /** 05 — Growth → "The record". */
 export const growthCopy = {
-  eyebrow: "Track record",
+  eyebrow: "Performance",
   heading: "The record",
   intro:
     "From 4,500 tonnes in our first year to 198,000 tonnes and $153M in FY 2025-26. Every year is on the record.",
@@ -505,7 +505,7 @@ export const presenceCopy = {
   eyebrow: "Presence",
   heading: "60+ countries. One trading desk.",
   intro:
-    "Sourcing from producers across the Americas, Europe, the Middle East and Asia, and supplying buyers on five continents, all coordinated from our Mumbai headquarters.",
+    "Sourcing from manufacturers across the Americas, Europe, the Middle East and Asia, and supplying buyers on five continents, all coordinated from our Mumbai headquarters.",
 } as const;
 
 /** 07 — Process: "How a consignment moves." Quiet, mono numerals. */
@@ -523,7 +523,7 @@ export const process: ProcessStep[] = [
   {
     step: "02",
     title: "Strategic Sourcing & Pricing",
-    desc: "Competitive indent or import pricing from our global producer network, typically within one business day.",
+    desc: "Competitive indent or import pricing from our global supplier network, typically within one business day.",
   },
   {
     step: "03",

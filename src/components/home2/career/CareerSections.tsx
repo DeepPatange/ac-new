@@ -7,7 +7,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { Label } from "../blocks";
-import { Fade, Grow, MaskLine, Square } from "../primitives";
+import { Fade, Grow, MaskLine } from "../primitives";
 import { WRAP } from "../shared";
 
 export const BENEFITS = [
@@ -104,8 +104,7 @@ export function Benefits() {
     <section aria-labelledby="career-why" className={`${WRAP} py-12 lg:py-20`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <Fade className="lg:col-span-4">
-          <Square red />
-          <Label className="mt-5">Why join us</Label>
+          <Label>Why join us</Label>
         </Fade>
         <h2 id="career-why" className={`${H2} text-[clamp(2.2rem,5.4vw,5.25rem)] lg:col-span-8 lg:text-right`}>
           <MaskLine>A desk worth</MaskLine>
@@ -130,7 +129,7 @@ export function Benefits() {
                 <h3 className="mt-6 font-sans text-[18px] sm:mt-10 font-medium leading-snug tracking-[-0.01em] text-[#3C3C3C] transition-colors group-hover:text-[#fff]">
                   {b.title}
                 </h3>
-                <p className="mt-3 border-t border-[#D8DAD9] pt-4 text-[13px] leading-relaxed text-[#5A5A5A] transition-colors group-hover:border-[#fff]/20 group-hover:text-[#fff]/70">
+                <p className="mt-3 text-[13px] leading-relaxed text-[#5A5A5A] transition-colors group-hover:text-[#fff]/70">
                   {b.desc}
                 </p>
               </div>
@@ -152,8 +151,7 @@ export function OpenRoles() {
       <div className={WRAP}>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Fade className="lg:col-span-4">
-            <Square />
-            <Label className="mt-5">Open positions</Label>
+            <Label>Open positions</Label>
             <p className="mt-3 max-w-[300px] text-[14px] font-medium leading-snug text-[#3C3C3C]">
               Pick a role and apply in minutes; each opens its dedicated application form.
             </p>
@@ -167,14 +165,14 @@ export function OpenRoles() {
           </h2>
         </div>
 
-        <ol className="mt-12 border-t border-[#D8DAD9] lg:mt-16">
+        <ol className="mt-12 space-y-2 lg:mt-16">
           {ROLES.map((r, i) => (
             <li key={r.title}>
               <a
                 href={r.form}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-2 border-b border-[#D8DAD9] py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accord-red lg:py-8"
+                className="group relative grid grid-cols-12 items-center gap-x-4 gap-y-2 bg-[#fff] px-5 py-6 transition-colors hover:bg-[#F6F6F6] sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accord-red lg:py-8"
               >
                 <span className="col-span-2 font-sans text-[clamp(1.8rem,3.6vw,3.25rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums text-accord-red">
                   {String(i + 1).padStart(2, "0")}
@@ -192,10 +190,6 @@ export function OpenRoles() {
                     strokeWidth={1.75}
                   />
                 </span>
-                <span
-                  aria-hidden
-                  className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accord-red transition-transform duration-700 group-hover:scale-x-100"
-                />
               </a>
             </li>
           ))}

@@ -7,9 +7,10 @@ import Statement from "@/components/home2/Statement";
 import Products from "@/components/home2/Products";
 import Scene from "@/components/home2/Scene";
 import Industries from "@/components/home2/Industries";
-import Process from "@/components/home2/Process";
+import AppBand from "@/components/home2/AppBand";
 import Record from "@/components/home2/Record";
 import Presence from "@/components/home2/Presence";
+import SupplierPartners from "@/components/home2/SupplierPartners";
 import ContactBand from "@/components/home2/ContactBand";
 import type { Metadata } from "next";
 
@@ -29,9 +30,10 @@ export default function HomeTwo() {
       <Products />
       <Scene />
       <Industries />
-      <Process />
+      <AppBand />
       <Record />
       <Presence />
+      <SupplierPartners />
       <ContactBand />
     </Shell>
   );

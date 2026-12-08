@@ -73,7 +73,7 @@ export default function Prose({ blocks }: { blocks: Block[] }) {
               <h2
                 key={i}
                 id={slugify(b.text)}
-                className="scroll-mt-28 border-t border-[#E0E2E1] pt-10 font-sans text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[#3C3C3C] first:border-t-0 first:pt-0"
+                className="scroll-mt-28 pt-6 font-sans text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[#3C3C3C] first:pt-0"
               >
                 <span className="mb-3 block text-[13px] font-light tabular-nums tracking-normal text-accord-red">
                   {two(h2Index)}
@@ -103,7 +103,7 @@ export default function Prose({ blocks }: { blocks: Block[] }) {
               <ul key={i} className="space-y-3 text-[17px] leading-[1.7] text-[#3C3C3C]">
                 {b.items.map((it, j) => (
                   <li key={j} className="flex gap-4">
-                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-accord-red" />
+                    <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accord-red" />
                     <span>
                       <Inline text={it} />
                     </span>
@@ -113,9 +113,9 @@ export default function Prose({ blocks }: { blocks: Block[] }) {
             );
           case "ol":
             return (
-              <ol key={i} className="border-t border-[#E0E2E1] text-[17px] leading-[1.7] text-[#3C3C3C]">
+              <ol key={i} className="text-[17px] leading-[1.7] text-[#3C3C3C]">
                 {b.items.map((it, j) => (
-                  <li key={j} className="grid grid-cols-[2.75rem_1fr] gap-2 border-b border-[#E0E2E1] py-4">
+                  <li key={j} className="grid grid-cols-[2.75rem_1fr] gap-2 py-3">
                     <span className="font-sans text-[22px] font-extralight leading-[1.2] tabular-nums text-accord-red">
                       {two(j + 1)}
                     </span>

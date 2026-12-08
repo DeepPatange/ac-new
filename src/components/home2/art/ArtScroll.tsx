@@ -17,6 +17,12 @@
      0.96  panel fades (not on the last chapter)
 
    Only transform and opacity animate. Reduced motion shows full colour.
+   Performance: chapters that are fully faded out are visibility:hidden, so
+   only the one or two chapters on screen are painted and composited (the
+   industries story has 10+ chapters of 1920 px layers); the artwork is
+   served as WebP (derive.py output re-encoded, same pixels/aspect, so the
+   pencil, colour and mask layers stay aligned); chapters are memoised so the
+   chapter counter re-rendering never re-renders the artwork.
    ========================================================================== */
 
 import {
@@ -28,13 +34,14 @@ import {
   type MotionValue,
 } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { lenisStore } from "@/lib/lenis-store";
 import focus from "./focus.json";
 
 export type Chapter = {
-  /** Scene id: files at /v2/scenes/<id>.jpg, -pencil.jpg, -mask.png */
+  /** Scene id: files at /v2/scenes/<id>.webp, -pencil.webp, -mask.png
+   *  (the .jpg originals from derive.py stay alongside for other uses). */
   scene: string;
   kicker: string;
   title: string;
@@ -47,7 +54,7 @@ export type Chapter = {
 const HEADER = 72;
 const FOCUS = focus as Record<string, { fx: number; fy: number }>;
 
-function Chapter({
+const Chapter = memo(function Chapter({
   c,
   i,
   n,
@@ -78,6 +85,8 @@ function Chapter({
         : [at(-0.04), at(0.02), at(0.96), at(1)],
     first ? (last ? [1, 1] : [1, 1, 0]) : last ? [0, 1, 1] : [0, 1, 1, 0]
   );
+  // fully faded chapters are not painted or composited at all
+  const vis = useTransform(panel, (v) => (v > 0.001 ? "visible" : "hidden"));
   // the sheet starts half-slid so the pencil drawing is visible at once
   const cover = useTransform(progress, [at(0), at(0.26)], ["48%", "105%"]);
   const cam = useTransform(progress, [at(0), at(0.9)], [1.07, 1]);
@@ -107,18 +116,22 @@ function Chapter({
   return (
     <motion.div
       className="absolute inset-0"
-      style={{ opacity: reduced ? (i === 0 ? 1 : panel) : panel, willChange: "opacity" }}
+      style={{
+        opacity: reduced ? (i === 0 ? 1 : panel) : panel,
+        visibility: reduced && i === 0 ? "visible" : vis,
+        willChange: "opacity",
+      }}
       aria-hidden={undefined}
     >
       {/* Artwork: right 70% on desktop, lower 56% on phones */}
       <div className="absolute inset-x-0 bottom-0 top-[44%] overflow-hidden bg-[#fff] lg:inset-y-0 lg:left-[30vw] lg:top-0">
         <motion.div className="absolute inset-0" style={{ scale: reduced ? 1 : cam, willChange: "transform" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${src}-pencil.jpg`} alt={c.alt} className={imgCls} style={{ objectPosition: pos }} loading={eager} decoding="async" draggable={false} />
+          <img src={`${src}-pencil.webp`} alt={c.alt} className={imgCls} style={{ objectPosition: pos }} loading={eager} decoding="async" draggable={false} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <motion.img src={`${src}.jpg`} alt="" aria-hidden className={imgCls} style={{ objectPosition: pos, opacity: reduced ? 1 : alive, ...maskStyle }} loading={eager} decoding="async" draggable={false} />
+          <motion.img src={`${src}.webp`} alt="" aria-hidden className={imgCls} style={{ objectPosition: pos, opacity: reduced ? 1 : alive, ...maskStyle }} loading={eager} decoding="async" draggable={false} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <motion.img src={`${src}.jpg`} alt="" aria-hidden className={imgCls} style={{ objectPosition: pos, opacity: reduced ? 1 : full }} loading={eager} decoding="async" draggable={false} />
+          <motion.img src={`${src}.webp`} alt="" aria-hidden className={imgCls} style={{ objectPosition: pos, opacity: reduced ? 1 : full }} loading={eager} decoding="async" draggable={false} />
         </motion.div>
         {/* paper sheet sliding away (the drawing "draws in") */}
         {!reduced && (
@@ -146,7 +159,7 @@ function Chapter({
               <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-[#3C3C3C]">
                 {c.chips.map((chip, k) => (
                   <span key={chip} className="inline-flex items-center gap-2">
-                    {k > 0 && <span aria-hidden className="h-1 w-1 bg-accord-red" />}
+                    {k > 0 && <span aria-hidden className="text-accord-red">·</span>}
                     {chip}
                   </span>
                 ))}
@@ -165,12 +178,12 @@ function Chapter({
       </div>
     </motion.div>
   );
-}
+});
 
 export default function ArtScroll({
   chapters,
   heading,
-  vhPerChapter = 130,
+  vhPerChapter = 80,
   ariaLabel,
   id,
 }: {
@@ -207,6 +220,16 @@ export default function ArtScroll({
     },
     [n]
   );
+
+  /* Skip: land on whatever follows the story, without scrubbing through it. */
+  const skip = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const y = Math.round(el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - HEADER);
+    const lenis = lenisStore.current;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo({ top: y, behavior: "auto" });
+  }, []);
 
   useEffect(() => {
     if (!id) return;
@@ -282,6 +305,15 @@ export default function ArtScroll({
             className="flex h-9 w-9 items-center justify-center bg-accord-red text-[#fff] transition-colors hover:bg-accord-redDark disabled:opacity-30"
           >
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            onClick={skip}
+            aria-label={`Skip past ${ariaLabel}`}
+            className="flex h-9 items-center gap-1 pl-2.5 pr-2 text-[12px] font-medium text-[#6D6D6D] transition-colors hover:text-accord-red"
+          >
+            Skip
+            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
         </nav>
       </div>

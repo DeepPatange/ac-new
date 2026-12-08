@@ -154,9 +154,9 @@ export default function ContactDesk() {
       <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
         {/* LEFT: direct lines + office */}
         <Fade className="lg:col-span-5">
-          <dl className="border-t border-[#3C3C3C]">
+          <dl className="space-y-1">
             {lines.map((l) => (
-              <div key={l.label} className="grid grid-cols-[96px_1fr] items-baseline gap-4 border-b border-[#E0E2E1] py-5 sm:grid-cols-[120px_1fr]">
+              <div key={l.label} className="grid grid-cols-[96px_1fr] items-baseline gap-4 py-4 sm:grid-cols-[120px_1fr]">
                 <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#888888]">{l.label}</dt>
                 <dd className="min-w-0">
                   <a
@@ -173,7 +173,7 @@ export default function ContactDesk() {
                 </dd>
               </div>
             ))}
-            <div className="grid grid-cols-[96px_1fr] items-baseline gap-4 border-b border-[#E0E2E1] py-5 sm:grid-cols-[120px_1fr]">
+            <div className="grid grid-cols-[96px_1fr] items-baseline gap-4 py-4 sm:grid-cols-[120px_1fr]">
               <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#888888]">Office</dt>
               <dd>
                 <address className="text-[15px] not-italic leading-relaxed text-[#3C3C3C]">
@@ -206,7 +206,7 @@ export default function ContactDesk() {
                 </span>
               </span>
             </div>
-            <div className="flex items-center justify-between border-t border-[#E0E2E1] px-5 py-4">
+            <div className="flex items-center justify-between px-5 py-4">
               <span className="text-[13px] font-medium text-[#3C3C3C]">Open in Google Maps</span>
               <ArrowUpRight
                 aria-hidden
@@ -392,7 +392,7 @@ export default function ContactDesk() {
 
       {/* Small print: renders only for confirmed client values */}
       {smallPrint.length > 0 && (
-        <p className="mt-10 border-t border-[#E0E2E1] pt-5 text-[12px] tabular-nums tracking-[0.08em] text-[#6D6D6D]">
+        <p className="mt-10 text-[12px] tabular-nums tracking-[0.08em] text-[#6D6D6D]">
           {smallPrint.join(" · ")}
         </p>
       )}
