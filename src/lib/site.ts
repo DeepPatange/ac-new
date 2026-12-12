@@ -226,12 +226,14 @@ export interface Stat {
 }
 
 /**
- * ICIS recognition — CLIENT-APPROVED SLOT. Renders on /about-us only when
- * non-null. Fill with the latest verified ICIS ranking/recognition exactly as
- * approved by the client, including the edition year and source, e.g.
- *   { title: "ICIS Top 100 Chemical Distributors", detail: "Ranked #__ ...",
- *     year: "2026", source: "ICIS Chemical Business, June 2026", url: "" }
- * Never fill this with an unverified ranking.
+ * ICIS recognition — CLIENT-APPROVED SLOT. Renders on the home page and
+ * /about-us only when non-null. Filled from the report page the client
+ * supplied (ICIS Chemical Business, 12-18 June 2026), copied exactly. Never
+ * fill this with an unverified ranking.
+ *
+ * The report page also prints "2025 sales: $215M". That is left off the site
+ * on purpose: it doesn't match the $153M (FY 2025-26) used everywhere else,
+ * so it needs the client's word on which figure to show before it appears.
  */
 export const icisRecognition: {
   title: string;
@@ -239,7 +241,35 @@ export const icisRecognition: {
   year: string;
   source: string;
   url?: string;
-} | null = null;
+  /** Worldwide rank, as printed in the report. */
+  rank: number;
+  /** Regional ranks, in the report's order. `map` is a silhouette mask cut
+   *  from the report page's own maps (in public/recognition/). */
+  regions: { name: string; rank: number; map: string }[];
+  /** World map mask (SVG): Natural Earth 1:50m countries (public domain, via
+   *  the world-atlas package), Natural Earth projection, Antarctica dropped,
+   *  borders cut as gaps. `aspect` is its viewBox width / height; `hq` is
+   *  Mumbai (72.88 E, 19.08 N) through the same projection, as % of the box.
+   *  If the SVG is regenerated, update all three together. */
+  world: { map: string; aspect: number; hq: { x: number; y: number } };
+  /** The report page as a PDF, in public/recognition/. */
+  pdf: string;
+} | null = {
+  title: "ICIS Top Chemical Distributors 2026",
+  detail:
+    "Ranked #107 worldwide in the ICIS Top Chemical Distributors Report 2026, and #29 in Asia-Pacific, #61 in the Middle East & Africa and #118 in North America.",
+  year: "2026",
+  source: "ICIS Chemical Business, 12-18 June 2026, in association with Fecc",
+  url: "/recognition/icis-top-chemical-distributors-2026.pdf",
+  rank: 107,
+  regions: [
+    { name: "Asia-Pacific", rank: 29, map: "/recognition/map-asia-pacific.png" },
+    { name: "Middle East & Africa", rank: 61, map: "/recognition/map-middle-east-africa.png" },
+    { name: "North America", rank: 118, map: "/recognition/map-north-america.png" },
+  ],
+  world: { map: "/recognition/map-world.svg", aspect: 1000 / 444, hq: { x: 70.14, y: 43.44 } },
+  pdf: "/recognition/icis-top-chemical-distributors-2026.pdf",
+};
 
 /**
  * Partners — CLIENT-INPUT SLOT. Logos and details to be supplied by the

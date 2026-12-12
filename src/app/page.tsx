@@ -3,6 +3,7 @@ import Hero from "@/components/home2/Hero";
 import WhatWeDo from "@/components/home2/WhatWeDo";
 import { HomeJourney } from "@/components/home2/art/stories";
 import Figures from "@/components/home2/Figures";
+import Recognition from "@/components/home2/Recognition";
 import Statement from "@/components/home2/Statement";
 import Products from "@/components/home2/Products";
 import Scene from "@/components/home2/Scene";
@@ -26,6 +27,7 @@ export default function HomeTwo() {
       <WhatWeDo />
       <HomeJourney />
       <Figures />
+      <Recognition />
       <Statement />
       <Products />
       <Scene />
