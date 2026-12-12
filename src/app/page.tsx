@@ -25,9 +25,9 @@ export default function HomeTwo() {
     <Shell>
       <Hero />
       <WhatWeDo />
+      <Recognition />
       <HomeJourney />
       <Figures />
-      <Recognition />
       <Statement />
       <Products />
       <Scene />
