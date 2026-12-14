@@ -243,15 +243,25 @@ export const icisRecognition: {
   url?: string;
   /** Worldwide rank, as printed in the report. */
   rank: number;
-  /** Regional ranks, in the report's order. `map` is a silhouette mask cut
-   *  from the report page's own maps (in public/recognition/). */
-  regions: { name: string; rank: number; map: string }[];
-  /** World map mask (SVG): Natural Earth 1:50m countries (public domain, via
-   *  the world-atlas package), Natural Earth projection, Antarctica dropped,
-   *  borders cut as gaps. `aspect` is its viewBox width / height; `hq` is
-   *  Mumbai (72.88 E, 19.08 N) through the same projection, as % of the box.
-   *  If the SVG is regenerated, update all three together. */
-  world: { map: string; aspect: number; hq: { x: number; y: number } };
+  /** Regional ranks, in the report's order. `label` is where the rank sits
+   *  on the world map (% of the map box), always in open ocean beside its
+   *  region: x is the label's left edge, or its right edge when align is
+   *  "right". */
+  regions: { name: string; rank: number; label: { x: number; y: number; align?: "right" } }[];
+  /** One world map (SVG) with the three ranked regions highlighted in red and
+   *  every other country light grey: Natural Earth 1:50m countries (public
+   *  domain, via the world-atlas package), Natural Earth projection,
+   *  Antarctica dropped, borders cut as gaps. `aspect` is its viewBox
+   *  width / height; `hq` is Mumbai (72.88 E, 19.08 N) through the same
+   *  projection; `worldwide` is where the worldwide rank sits (South
+   *  Pacific). All positions are % of the map box: if the SVG is
+   *  regenerated, check every one of them again. */
+  world: {
+    map: string;
+    aspect: number;
+    hq: { x: number; y: number };
+    worldwide: { x: number; y: number };
+  };
   /** The report page as a PDF, in public/recognition/. */
   pdf: string;
   /** The ICIS Chemical Business masthead, cropped from the report page in its
@@ -266,11 +276,16 @@ export const icisRecognition: {
   url: "/recognition/icis-top-chemical-distributors-2026.pdf",
   rank: 107,
   regions: [
-    { name: "Asia-Pacific", rank: 29, map: "/recognition/map-asia-pacific.png" },
-    { name: "Middle East & Africa", rank: 61, map: "/recognition/map-middle-east-africa.png" },
-    { name: "North America", rank: 118, map: "/recognition/map-north-america.png" },
+    { name: "Asia-Pacific", rank: 29, label: { x: 68, y: 66 } }, // Indian Ocean, west of Australia
+    { name: "Middle East & Africa", rank: 61, label: { x: 42, y: 62 } }, // South Atlantic, west of Africa
+    { name: "North America", rank: 118, label: { x: 16, y: 22, align: "right" } }, // North Pacific
   ],
-  world: { map: "/recognition/map-world.svg", aspect: 1000 / 444, hq: { x: 70.14, y: 43.44 } },
+  world: {
+    map: "/recognition/map-world-ranks.svg",
+    aspect: 1000 / 444,
+    hq: { x: 70.1, y: 43.4 },
+    worldwide: { x: 4.5, y: 74 },
+  },
   pdf: "/recognition/icis-top-chemical-distributors-2026.pdf",
   masthead: {
     src: "/recognition/icis-chemical-business-masthead.png",
