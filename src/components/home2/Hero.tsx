@@ -17,8 +17,8 @@ export default function Hero() {
           <div className="grid max-w-xl grid-cols-2 gap-6">
             <Fade>
               <p className="text-[15px] font-medium leading-snug text-[#3C3C3C]">
-                <span className="text-accord-red">Trading</span>, importing, indenting, distribution
-                and exports of petrochemical products.
+                <span className="text-accord-red">Trading</span>, Importing, Indenting, Distribution
+                and Exports of Petrochemical Products.
               </p>
               <Link
                 href={R.about}

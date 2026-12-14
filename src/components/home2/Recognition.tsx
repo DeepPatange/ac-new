@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { icisRecognition } from "@/lib/site";
 import { Fade, MaskLine } from "./primitives";
@@ -89,9 +90,22 @@ export default function Recognition() {
             <p className="font-sans text-[clamp(4.5rem,11vw,10rem)] font-medium leading-[0.8] tracking-[-0.06em] tabular-nums text-accord-red">
               <span className="sr-only">Rank </span>#{r.rank}
             </p>
-            <p className="text-[12px] leading-relaxed text-[#6D6D6D]">
-              ICIS Top Chemical Distributors {r.year}
-            </p>
+            <div>
+              {/* Source masthead, in ICIS's own colours (never recoloured). */}
+              <div className="bg-[#fff] px-4 py-3 sm:px-5 sm:py-4">
+                <Image
+                  src={r.masthead.src}
+                  alt={r.masthead.alt}
+                  width={r.masthead.width}
+                  height={r.masthead.height}
+                  sizes="(min-width: 1024px) 340px, 85vw"
+                  className="h-auto w-full max-w-[340px]"
+                />
+              </div>
+              <p className="mt-3 text-[12px] leading-relaxed text-[#6D6D6D]">
+                Top Chemical Distributors Report {r.year}
+              </p>
+            </div>
           </div>
         </div>
       </Fade>

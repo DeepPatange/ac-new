@@ -28,8 +28,8 @@ export default function AboutUsTwo() {
         crumb="About us"
         lead={
           <>
-            <span className="text-accord-red">Trading</span>, importing, indenting, distribution
-            and exports of petrochemical products.
+            <span className="text-accord-red">Trading</span>, Importing, Indenting, Distribution
+            and Exports of Petrochemical Products.
           </>
         }
         note={

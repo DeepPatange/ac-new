@@ -254,6 +254,9 @@ export const icisRecognition: {
   world: { map: string; aspect: number; hq: { x: number; y: number } };
   /** The report page as a PDF, in public/recognition/. */
   pdf: string;
+  /** The ICIS Chemical Business masthead, cropped from the report page in its
+   *  original colours (the client asked for the logo colours to stay as-is). */
+  masthead: { src: string; width: number; height: number; alt: string };
 } | null = {
   title: "ICIS Top Chemical Distributors 2026",
   detail:
@@ -269,6 +272,12 @@ export const icisRecognition: {
   ],
   world: { map: "/recognition/map-world.svg", aspect: 1000 / 444, hq: { x: 70.14, y: 43.44 } },
   pdf: "/recognition/icis-top-chemical-distributors-2026.pdf",
+  masthead: {
+    src: "/recognition/icis-chemical-business-masthead.png",
+    width: 1500,
+    height: 275,
+    alt: "ICIS Chemical Business, 12-18 June 2026",
+  },
 };
 
 /**
