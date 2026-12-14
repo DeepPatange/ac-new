@@ -153,10 +153,10 @@ export const appMeta = {
   ],
   roles: ["Customers", "Brokers", "Suppliers", "Sales teams"],
   screens: [
-    { src: "/app/screen-1.webp", label: "Transactions: orders, bids & enquiries" },
-    { src: "/app/screen-2.webp", label: "Live market data & price charts" },
-    { src: "/app/screen-3.webp", label: "Industry news & intelligence" },
-    { src: "/app/screen-4.webp", label: "Trading tools & calculators" },
+    { src: "/app/screen-transactions.webp", label: "Transactions: orders, bids & enquiries" },
+    { src: "/app/screen-market.webp", label: "Live market data & price charts" },
+    { src: "/app/screen-news.webp", label: "Industry news & intelligence" },
+    { src: "/app/screen-tools.webp", label: "Trading tools & calculators" },
   ],
 } as const;
 
@@ -246,18 +246,27 @@ export const icisRecognition: {
   /** Regional ranks, in the report's order. `label` is where the rank sits
    *  on the world map (% of the map box), always in open ocean beside its
    *  region: x is the label's left edge, or its right edge when align is
-   *  "right". */
-  regions: { name: string; rank: number; label: { x: number; y: number; align?: "right" } }[];
-  /** One world map (SVG) with the three ranked regions highlighted in red and
-   *  every other country light grey: Natural Earth 1:50m countries (public
-   *  domain, via the world-atlas package), Natural Earth projection,
-   *  Antarctica dropped, borders cut as gaps. `aspect` is its viewBox
-   *  width / height; `hq` is Mumbai (72.88 E, 19.08 N) through the same
-   *  projection; `worldwide` is where the worldwide rank sits (South
-   *  Pacific). All positions are % of the map box: if the SVG is
+   *  "right". `layer` is the region's own red map layer (same viewBox as
+   *  `world.base`); `anchor` is where the hover route from Mumbai lands,
+   *  inside the region (% of the map box). */
+  regions: {
+    name: string;
+    rank: number;
+    label: { x: number; y: number; align?: "right" };
+    layer: string;
+    anchor: { x: number; y: number };
+  }[];
+  /** The world map, built in layers so each ranked region can react on its
+   *  own: `base` holds every other country in light grey, and each region's
+   *  `layer` holds that region in red. All are Natural Earth 1:50m countries
+   *  (public domain, via the world-atlas package), Natural Earth projection,
+   *  Antarctica dropped, borders cut as gaps, viewBox 1000 x 444. `aspect` is
+   *  the viewBox width / height; `hq` is Mumbai (72.88 E, 19.08 N) through
+   *  the same projection; `worldwide` is where the worldwide rank sits (South
+   *  Pacific). All positions are % of the map box: if the SVGs are
    *  regenerated, check every one of them again. */
   world: {
-    map: string;
+    base: string;
     aspect: number;
     hq: { x: number; y: number };
     worldwide: { x: number; y: number };
@@ -276,12 +285,32 @@ export const icisRecognition: {
   url: "/recognition/icis-top-chemical-distributors-2026.pdf",
   rank: 107,
   regions: [
-    { name: "Asia-Pacific", rank: 29, label: { x: 68, y: 66 } }, // Indian Ocean, west of Australia
-    { name: "Middle East & Africa", rank: 61, label: { x: 42, y: 62 } }, // South Atlantic, west of Africa
-    { name: "North America", rank: 118, label: { x: 16, y: 22, align: "right" } }, // North Pacific
+    // Anchors: Asia-Pacific 112 E 32 N (east China), Middle East & Africa
+    // 22 E 2 N (central Africa), North America 98 W 39 N (central US).
+    {
+      name: "Asia-Pacific",
+      rank: 29,
+      label: { x: 68, y: 66 }, // Indian Ocean, west of Australia
+      layer: "/recognition/map-region-asia-pacific.svg",
+      anchor: { x: 80, y: 33.9 },
+    },
+    {
+      name: "Middle East & Africa",
+      rank: 61,
+      label: { x: 42, y: 62 }, // South Atlantic, west of Africa
+      layer: "/recognition/map-region-middle-east-africa.svg",
+      anchor: { x: 56.2, y: 56 },
+    },
+    {
+      name: "North America",
+      rank: 118,
+      label: { x: 16, y: 22, align: "right" }, // North Pacific
+      layer: "/recognition/map-region-north-america.svg",
+      anchor: { x: 24.5, y: 28.8 },
+    },
   ],
   world: {
-    map: "/recognition/map-world-ranks.svg",
+    base: "/recognition/map-world-base.svg",
     aspect: 1000 / 444,
     hq: { x: 70.1, y: 43.4 },
     worldwide: { x: 4.5, y: 74 },

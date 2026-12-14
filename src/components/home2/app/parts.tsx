@@ -69,7 +69,12 @@ export function StoreButtons({ tone = "dark" }: { tone?: "dark" | "light" }) {
   );
 }
 
-/** Dark phone bezel around a real app screenshot. */
+/** Phone bezel around a real app screenshot.
+    The screenshots in public/app are cropped to the app itself (the phone's
+    own status and navigation bars removed, 720x1407), so the frame draws its
+    own status strip and home indicator and nothing sits over the content.
+    Sizes are in container units (cqw) so the frame keeps its proportions
+    from a 140px phone on mobile up to the 280px ones on /app. */
 export function PhoneFrame({
   src,
   priority = false,
@@ -80,11 +85,20 @@ export function PhoneFrame({
   sizes?: string;
 }) {
   return (
-    <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2.2rem] border border-[#D8DAD9] bg-[#EFF1F0] p-2 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.25)]">
-      <div className="relative h-full w-full overflow-hidden rounded-[1.7rem]">
-        <Image src={src} alt="" fill sizes={sizes} className="object-cover object-top" priority={priority} />
+    <div className="[container-type:inline-size]">
+      <div className="rounded-[15cqw] border border-[#D8DAD9] bg-[#EFF1F0] p-[3.5cqw] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.25)]">
+        <div className="overflow-hidden rounded-[11.5cqw] bg-[#fff]">
+          <div aria-hidden className="flex h-[9cqw] items-center justify-center">
+            <span className="h-[3.6cqw] w-[26cqw] rounded-full bg-[#3C3C3C]" />
+          </div>
+          <div className="relative aspect-[720/1407]">
+            <Image src={src} alt="" fill sizes={sizes} className="object-cover object-top" priority={priority} />
+          </div>
+          <div aria-hidden className="flex h-[6cqw] items-center justify-center">
+            <span className="h-[1.3cqw] min-h-[3px] w-[32cqw] rounded-full bg-[#3C3C3C]/35" />
+          </div>
+        </div>
       </div>
-      <span aria-hidden className="absolute left-1/2 top-2 h-4 w-24 -translate-x-1/2 rounded-b-xl bg-[#3C3C3C]" />
     </div>
   );
 }
