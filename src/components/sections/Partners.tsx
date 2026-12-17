@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { Building2, Quote, UserRound } from "lucide-react";
+import { Quote, UserRound } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
+import LogoTile from "@/components/home2/partners/LogoTile";
 import { fadeSoft, stagger } from "@/lib/motion";
 import {
-  PARTNER_PLACEHOLDERS,
   TESTIMONIAL_PLACEHOLDERS,
   partners,
   testimonials,
@@ -21,7 +20,6 @@ import {
    ========================================================================== */
 
 export function PartnersSection({ id = "partners" }: { id?: string }) {
-  const hasLogos = partners.length > 0;
   return (
     <section id={id} className="section-quiet">
       <Container>
@@ -37,51 +35,13 @@ export function PartnersSection({ id = "partners" }: { id?: string }) {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
-          aria-label={hasLogos ? "Partner companies" : "Partner logos (coming soon)"}
+          aria-label="Partner companies"
         >
-          {hasLogos
-            ? partners.map((p) => {
-                const logo = (
-                  <Image
-                    src={p.logo}
-                    alt={p.name}
-                    width={200}
-                    height={80}
-                    className="h-12 w-auto max-w-[75%] object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:h-14"
-                  />
-                );
-                return (
-                  <motion.li
-                    key={p.name}
-                    variants={fadeSoft}
-                    className="group flex aspect-[5/3] items-center justify-center rounded-2xl border border-white/10 bg-ink p-5 transition-colors duration-300 hover:border-accord-red/40"
-                  >
-                    {p.url ? (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-full w-full items-center justify-center"
-                      >
-                        {logo}
-                      </a>
-                    ) : (
-                      logo
-                    )}
-                  </motion.li>
-                );
-              })
-            : Array.from({ length: PARTNER_PLACEHOLDERS }).map((_, i) => (
-                <motion.li
-                  key={i}
-                  variants={fadeSoft}
-                  aria-hidden
-                  className="flex aspect-[5/2] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-ink-900 p-5 text-steel-500"
-                >
-                  <Building2 className="h-6 w-6" strokeWidth={1.5} />
-                  <span className="text-xs font-medium">Partner logo</span>
-                </motion.li>
-              ))}
+          {partners.map((p) => (
+            <motion.li key={p.name} variants={fadeSoft} className="overflow-hidden rounded-2xl">
+              <LogoTile partner={p} className="aspect-[5/3]" />
+            </motion.li>
+          ))}
         </motion.ul>
       </Container>
     </section>

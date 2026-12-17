@@ -1,15 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2 } from "lucide-react";
-import { PARTNER_PLACEHOLDERS, partners } from "@/lib/site";
+import { ArrowUpRight } from "lucide-react";
+import { partnersIn } from "@/lib/site";
+import LogoTile from "./partners/LogoTile";
 import { Fade, MaskLine } from "./primitives";
 import { R, WRAP } from "./shared";
 
-/* Supplier partners (home). Left: the producer / principal logo wall, fed by
-   `partners` in site.ts; neutral placeholder tiles until the client supplies
-   logos with permission. Right: the supplier side of Accord Interact, i.e.
-   what a supplier broadcasts when quoting a request (from the app's
-   "Supplier collaboration" feature). Nothing is invented. */
+/* Supplier partners (home). Left: the manufacturers and trading houses Accord
+   buys from, fed by `partners` in site.ts. Right: the supplier side of Accord
+   Interact, i.e. what a supplier broadcasts when quoting a request (from the
+   app's "Supplier collaboration" feature). Below: the customers on the same
+   client list, under their own heading because they are not suppliers. */
 
 const BROADCAST = [
   "Price and currency",
@@ -20,9 +20,12 @@ const BROADCAST = [
   "Vessel details",
 ];
 
+/* Fixed height on phones, 3:2 from tablets up. */
+const TILE = "h-[104px] sm:h-auto sm:aspect-[3/2]";
+
 export default function SupplierPartners() {
-  const hasLogos = partners.length > 0;
-  const tiles = hasLogos ? partners.slice(0, 8) : Array.from({ length: Math.min(PARTNER_PLACEHOLDERS, 8) });
+  const suppliers = partnersIn("manufacturer", "trader");
+  const customers = partnersIn("customer");
 
   return (
     <section id="suppliers" aria-labelledby="suppliers-heading" className={`${WRAP} py-12 lg:py-20`}>
@@ -37,50 +40,35 @@ export default function SupplierPartners() {
         </h2>
         <Fade className="lg:col-span-4 lg:pb-2">
           <p className="max-w-[380px] text-[15px] leading-relaxed text-[#5A5A5A]">
-            The manufacturers and principals we source from directly, and the logistics and service
-            partners who move every consignment.
+            The manufacturers and trading houses we source from, in India and overseas.
           </p>
-          <Link
-            href={R.partners}
-            className="group mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3C3C3C] transition-colors hover:text-accord-red"
-          >
-            All partners
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
-          </Link>
         </Fade>
       </div>
 
       <div className="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-12">
-        {/* Logo wall */}
-        <ul
-          className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-8 lg:grid-rows-2"
-          aria-label={hasLogos ? "Supplier partners" : "Supplier partner logos (coming soon)"}
-        >
-          {tiles.map((p, i) => {
-            const partner = p as (typeof partners)[number] | undefined;
-            return (
-              <li key={partner?.name ?? i} aria-hidden={!partner} className={!partner && i >= 4 ? "hidden sm:block" : ""}>
-                <Fade delay={(i % 4) * 0.05} className="h-full">
-                  <div className="group flex aspect-[4/3] flex-col lg:aspect-auto lg:h-full items-center justify-center gap-2 bg-[#F6F6F6] p-5 text-[#888888] transition-colors duration-300 hover:bg-[#EFF1F0]">
-                    {partner ? (
-                      <Image
-                        src={partner.logo}
-                        alt={partner.name}
-                        width={200}
-                        height={80}
-                        className="h-12 w-auto max-w-[80%] object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
-                      />
-                    ) : (
-                      <>
-                        <Building2 className="h-6 w-6" strokeWidth={1.25} />
-                        <span className="text-[12px] font-medium">Partner logo</span>
-                      </>
-                    )}
-                  </div>
-                </Fade>
-              </li>
-            );
-          })}
+        {/* Logo wall: 15 suppliers + the link tile fill a 4 x 4 grid */}
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-8 lg:grid-rows-4" aria-label="Supplier partners">
+          {suppliers.map((p, i) => (
+            <li key={p.name}>
+              <Fade delay={(i % 4) * 0.05} className="h-full">
+                <LogoTile partner={p} className={`${TILE} lg:aspect-auto lg:h-full lg:min-h-[132px]`} />
+              </Fade>
+            </li>
+          ))}
+          <li>
+            <Fade delay={0.15} className="h-full">
+              <Link
+                href={R.partners}
+                className={`group flex flex-col justify-between bg-[#E5E7E6] p-4 text-[#3C3C3C] transition-colors hover:bg-accord-red hover:text-[#fff] ${TILE} lg:aspect-auto lg:h-full lg:min-h-[132px]`}
+              >
+                <ArrowUpRight
+                  className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+                <span className="text-[14px] font-medium leading-snug">All partners</span>
+              </Link>
+            </Fade>
+          </li>
         </ul>
 
         {/* For suppliers: what they broadcast through Accord Interact */}
@@ -117,6 +105,41 @@ export default function SupplierPartners() {
             </div>
           </div>
         </Fade>
+      </div>
+
+      {/* Customers: 11 logos + the enquiry tile fill 6 x 2, 4 x 3 or 2 x 6 */}
+      <div className="mt-12 lg:mt-16">
+        <Fade className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h3 className="text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[#3C3C3C]">
+            Customers we supply
+          </h3>
+          <p className="text-[14px] leading-relaxed text-[#5A5A5A]">
+            Paint, adhesive, resin, rubber and agrochemical companies.
+          </p>
+        </Fade>
+        <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6" aria-label="Customers">
+          {customers.map((p, i) => (
+            <li key={p.name}>
+              <Fade delay={(i % 6) * 0.04}>
+                <LogoTile partner={p} className={TILE} />
+              </Fade>
+            </li>
+          ))}
+          <li>
+            <Fade delay={0.2}>
+              <Link
+                href={R.contact}
+                className={`group flex flex-col justify-between bg-accord-red p-4 text-[#fff] transition-colors hover:bg-accord-redDark ${TILE}`}
+              >
+                <ArrowUpRight
+                  className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+                <span className="text-[14px] font-medium leading-snug">Request a quote</span>
+              </Link>
+            </Fade>
+          </li>
+        </ul>
       </div>
     </section>
   );

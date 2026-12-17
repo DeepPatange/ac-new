@@ -325,14 +325,64 @@ export const icisRecognition: {
 };
 
 /**
- * Partners — CLIENT-INPUT SLOT. Logos and details to be supplied by the
- * client (with permission to display). Add files to public/partners/ and list
- * them here; until then the Partners section shows neutral placeholder tiles.
+ * Partners: the 26 companies on the client's handwritten list (17 Dec 2026),
+ * in the list's own order and its three groups. Files live in public/partners/,
+ * trimmed to the artwork; `width` / `height` are the file's pixels and set how
+ * large each logo is drawn.
+ *  - `onDark`: the artwork is white, so it sits on the navy tile its own
+ *    "on dark background" version uses.
+ *  - no `logo`: the name is set in type until the client sends a file.
+ * Most files came from the client. BASF, Copap, UPL, Rossari and Apcotex were
+ * on the list without a file and come from each company's own website.
  */
-export const partners: { name: string; logo: string; url?: string; category?: string }[] = [];
+export type PartnerGroup = "manufacturer" | "trader" | "customer";
 
-/** Number of placeholder tiles shown while `partners` is empty. */
-export const PARTNER_PLACEHOLDERS = 8;
+export interface Partner {
+  name: string;
+  group: PartnerGroup;
+  logo?: { src: string; width: number; height: number; onDark?: boolean };
+}
+
+const logo = (file: string, width: number, height: number, onDark = false) => ({
+  src: `/partners/${file}.webp`,
+  width,
+  height,
+  onDark,
+});
+
+export const partners: Partner[] = [
+  { group: "manufacturer", name: "Dairen Chemical Corporation", logo: logo("dairen-dcc", 461, 87) },
+  { group: "manufacturer", name: "Sumitomo Corporation", logo: logo("sumitomo", 640, 55) },
+  { group: "manufacturer", name: "Nippon Shokubai", logo: logo("nippon-shokubai", 215, 252) },
+  { group: "manufacturer", name: "Aster", logo: logo("aster", 640, 202) },
+  { group: "manufacturer", name: "BASF", logo: logo("basf", 640, 231) },
+  { group: "manufacturer", name: "Sipchem", logo: logo("sipchem", 640, 285) },
+  { group: "manufacturer", name: "AdPerMa", logo: logo("adperma", 68, 54) },
+  { group: "manufacturer", name: "Bharat Petroleum", logo: logo("bpcl", 180, 226) },
+  { group: "manufacturer", name: "IndianOil", logo: logo("indianoil", 289, 353) },
+
+  { group: "trader", name: "Tricon", logo: logo("tricon", 640, 109) },
+  { group: "trader", name: "Vinmar", logo: logo("vinmar", 262, 38, true) },
+  { group: "trader", name: "Copap", logo: logo("copap", 640, 215, true) },
+  { group: "trader", name: "Oxyde Chemicals", logo: logo("oxyde", 640, 281, true) },
+  { group: "trader", name: "Petrochem", logo: logo("petrochem", 640, 153) },
+  { group: "trader", name: "Skyseven Chemical", logo: logo("skyseven", 264, 50) },
+
+  { group: "customer", name: "Asian Paints", logo: logo("asian-paints", 208, 38) },
+  { group: "customer", name: "Berger Paints", logo: logo("berger", 256, 176) },
+  { group: "customer", name: "Grasim, Aditya Birla", logo: logo("grasim", 88, 85) },
+  { group: "customer", name: "Astral", logo: logo("astral", 250, 48) },
+  { group: "customer", name: "Asian Paints PPG", logo: logo("asian-paints-ppg", 374, 190) },
+  { group: "customer", name: "ISRPL, Indian Synthetic Rubber", logo: logo("isrpl", 395, 131) },
+  { group: "customer", name: "Jubilant Agri & Consumer Products", logo: logo("jubilant", 238, 156) },
+  { group: "customer", name: "UPL", logo: logo("upl", 640, 275) },
+  { group: "customer", name: "Rossari", logo: logo("rossari", 230, 131) },
+  { group: "customer", name: "Apcotex", logo: logo("apcotex", 640, 139) },
+  { group: "customer", name: "Jyoti Resins & Adhesives" },
+];
+
+export const partnersIn = (...groups: PartnerGroup[]) =>
+  partners.filter((p) => groups.includes(p.group));
 
 /**
  * Client testimonials — CLIENT-INPUT SLOT. Only real, approved testimonials.
