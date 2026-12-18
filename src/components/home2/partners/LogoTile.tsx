@@ -24,6 +24,7 @@ export default function LogoTile({ partner, className = "" }: { partner: Partner
           alt={name}
           width={logo.width}
           height={logo.height}
+          quality={92}
           sizes="(min-width: 1024px) 260px, 45vw"
           className={`h-auto ${logo.onDark ? "" : "mix-blend-multiply"}`}
           style={{

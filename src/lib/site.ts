@@ -351,13 +351,13 @@ const logo = (file: string, width: number, height: number, onDark = false) => ({
 });
 
 export const partners: Partner[] = [
-  { group: "manufacturer", name: "Dairen Chemical Corporation", logo: logo("dairen-dcc", 461, 87) },
+  { group: "manufacturer", name: "Dairen Chemical Corporation", logo: logo("dairen-logo", 461, 87) },
   { group: "manufacturer", name: "Sumitomo Corporation", logo: logo("sumitomo", 640, 55) },
   { group: "manufacturer", name: "Nippon Shokubai", logo: logo("nippon-shokubai", 215, 252) },
   { group: "manufacturer", name: "Aster", logo: logo("aster", 640, 202) },
   { group: "manufacturer", name: "BASF", logo: logo("basf", 640, 231) },
   { group: "manufacturer", name: "Sipchem", logo: logo("sipchem", 640, 285) },
-  { group: "manufacturer", name: "AdPerMa", logo: logo("adperma", 68, 54) },
+  { group: "manufacturer", name: "AdPerMa", logo: logo("adperma-logo", 245, 191) },
   { group: "manufacturer", name: "Bharat Petroleum", logo: logo("bpcl", 180, 226) },
   { group: "manufacturer", name: "IndianOil", logo: logo("indianoil", 289, 353) },
 
